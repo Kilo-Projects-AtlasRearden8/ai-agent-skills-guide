@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet &mdash; AI Agent Skills &amp; MCP Servers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Cheat Sheet</h1>
+  <p>AI Agent Skills &amp; MCP Servers &mdash; beginner manual</p>
+  <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong>. Print this page and keep it by your desk.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="../docs/getting-started.md">Guide 1</a></li>
+    <li><a href="../docs/mcp-servers.md">Guide 2</a></li>
+    <li><a href="../docs/agent-skills.md">Guide 3</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section>
+  <h2>Create your first skill</h2>
+  <pre><code>mkdir my-first-skill
+cd my-first-skill</code></pre>
+  <p>Create <code>summarize-notes.md</code> with:</p>
+  <pre><code># Skill: Summarize Notes
+
+## Purpose
+Turn rough notes into a clean summary.
+
+## Input
+---
+{{RAW_NOTES}}
+---
+
+## Instructions
+1. Read the notes between the --- markers.
+2. Write: one-sentence overview, 3-5 bullets, next steps.
+3. Plain, friendly language. Output only the summary.</code></pre>
+  <p>Create <code>sample-notes.txt</code>, replace <code>{{RAW_NOTES}}</code> with your notes, paste the whole file into your AI chat.</p>
+</section>
+
+<section>
+  <h2>Run a skill with a script</h2>
+  <pre><code>const fs = require("fs");
+const skill = fs.readFileSync("summarize-notes.md", "utf8");
+const notes = fs.readFileSync("sample-notes.txt", "utf8");
+console.log(skill.replace("{{RAW_NOTES}}", notes));</code></pre>
+  <p>Run: <code>node run-skill.js</code></p>
+  <p>Test: <code>node test-skill.js</code></p>
+</section>
+
+<section>
+  <h2>MCP server basics</h2>
+  <pre><code>mkdir my-first-mcp-server
+cd my-first-mcp-server
+npm init -y</code></pre>
+  <p>MCP messages are JSON-RPC lines:</p>
+  <pre><code>{"jsonrpc":"2.0","id":1,"method":"tools/list"}
+{"jsonrpc":"2.0","id":1,"result":{"tools":[...]}}</code></pre>
+  <p>Test the server:</p>
+  <pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
+echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | node server.js</code></pre>
+</section>
+
+<section>
+  <h2>Skill file checklist</h2>
+  <ul>
+    <li>Name and purpose</li>
+    <li>Declares what input it needs</li>
+    <li>Instructions for what to do</li>
+    <li>Tested with sample data</li>
+    <li>No API keys or personal data inside</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Safety rules</h2>
+  <ul>
+    <li>Keep servers inside one small folder (MCP_ROOT)</li>
+    <li>Never let a skill reach outside its folder</li>
+    <li>No delete, email, or payment tools until you are experienced</li>
+    <li>Never commit API keys or secrets</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Links</h2>
+  <ul>
+    <li><a href="../docs/getting-started.md">Guide 1: Your First Agent Skill</a></li>
+    <li><a href="../docs/mcp-servers.md">Guide 2: Build Your First MCP Server</a></li>
+    <li><a href="../docs/agent-skills.md">Guide 3: Agent Skills: From Prompt to Tool</a></li>
+    <li><a href="index.html">Back to the manual</a></li>
+  </ul>
+  <p class="credit">Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Published by <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly AI education.</p>
+</footer>
+
+</body>
+</html>

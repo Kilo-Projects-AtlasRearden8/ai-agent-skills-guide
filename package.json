@@ -1,0 +1,9 @@
+{
+  "name": "ai-agent-skills-guide",
+  "version": "1.0.0",
+  "description": "Beginner manual for AI agent skills and MCP servers, published by Asdale Dynamics, LLC",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

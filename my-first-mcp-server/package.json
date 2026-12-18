@@ -1,0 +1,9 @@
+{
+  "name": "my-first-mcp-server",
+  "version": "1.0.0",
+  "description": "A beginner MCP server that lists and reads local files",
+  "main": "server.js",
+  "scripts": {
+    "test": "node check-server.js"
+  }
+}
