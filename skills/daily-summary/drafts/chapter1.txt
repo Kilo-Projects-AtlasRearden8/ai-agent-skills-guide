@@ -1,0 +1,7 @@
+Chapter 1: Getting started with AI.
+
+AI is like a helpful assistant that lives in your computer. You type questions, it gives answers. But it can do more — it can act on your files, organize your notes, and help you write.
+
+Chapter 2: Building your first skill.
+
+A skill is just a saved prompt template. You fill in the blanks and it works every time.

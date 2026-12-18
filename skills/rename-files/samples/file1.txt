@@ -1,0 +1,4 @@
+cover-design-v1.png
+cover-design-v2.png
+manuscript-draft.docx
+isbn-receipt.pdf

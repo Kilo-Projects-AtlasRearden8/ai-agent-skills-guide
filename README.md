@@ -1,23 +1,43 @@
 # AI Agent Skills & MCP Servers — Beginner Manual
 
-A beginner-friendly manual for building your first AI agent skills and MCP servers. Step by step, local-first, no API keys required.
+> **A beginner-friendly manual for building your first AI agent skills and MCP servers.**  
+> Step by step • Local-first • No API keys • No cloud accounts • Printable cheat sheet included
 
-This manual is published by **Asdale Dynamics, LLC**, founded by Dylan Asdale, a registered nurse turned AI author. It follows the plain-English, step-by-step style of *The Massive AI Manual* and dylanasdale.github.io — written like a friend would explain it, never condescending.
+---
 
-## What's inside
+## 🎯 Who This Is For
 
-- `docs/getting-started.md` — Your first agent skill, from template to working test (3000+ words)
-- `docs/mcp-servers.md` — Build your first local MCP server over stdio (3000+ words)
-- `docs/agent-skills.md` — Turn prompts into skills that act, including an MCP-powered skill (3000+ words)
-- `site/` — Static HTML site: home page, cheat sheet, stylesheet
-- `tests/` — Automated offline tests that verify the docs, links, and examples
-- `LICENSE` — MIT License, Copyright (c) 2026 Asdale Dynamics, LLC
+This manual is for **absolute beginners** who:
+- Use AI chat tools daily and copy the same prompts between chats
+- Want their prompts to **act** — read files, organize drafts, automate repetitive tasks
+- Prefer **local-first** tools that keep data on their own computer
+- Have **zero coding experience** but can save a text file and run a terminal command
 
-No account, no credit card, no API key, and nothing sends your data anywhere.
+> Published by **Asdale Dynamics, LLC** — beginner-friendly AI education, books, and guides.  
+> Founded by **Dylan Asdale**, registered nurse turned AI author of *The Massive AI Manual* (dylanasdale.github.io).  
+> Written in plain English, step by step, never condescending.
+
+---
+
+## 📚 What You'll Build
+
+| Guide | What You'll Create | Time |
+|-------|-------------------|------|
+| **1. Getting Started** | A reusable prompt template (skill) that summarizes notes, with a runner script and automated test | ~30 min |
+| **2. MCP Server** | A local Model Context Protocol server that lists and reads your files over stdio | ~45 min |
+| **3. Agent Skills** | Skills that run themselves — including one that talks to your MCP server | ~45 min |
+
+**All guides:** 3,000+ words each • Working local links • No API keys • Tested offline
+
+---
 
 ## Usage
 
-Read the guides in order:
+## 📖 Usage
+
+Read the guides in order, or jump to the quick start below.
+
+### Read the Guides
 
 ```bash
 # Guide 1: build your first agent skill
@@ -30,74 +50,256 @@ Read the guides in order:
 # Open docs/agent-skills.md in any text editor and follow the steps
 ```
 
-Try the commands from Guide 1 in your terminal:
+### Quick Start (5 Minutes)
 
+**Prerequisites:** Text editor + terminal + [Node.js 18+](https://nodejs.org) (for code examples)
+
+#### Guide 1: Your First Agent Skill
 ```bash
-mkdir my-first-skill
-cd my-first-skill
+mkdir my-first-skill && cd my-first-skill
+```
+1. Create `summarize-notes.md` with the skill template from the guide
+2. Create `sample-notes.txt` with your notes
+3. Run the skill:
+   ```bash
+   node run-skill.js      # Shows the filled-in skill
+   node check-skill.js    # Runs automated test
+   ```
+4. Copy the output into any AI chat — it summarizes your notes instantly
+
+#### Guide 2: Your First MCP Server
+```bash
+mkdir my-first-mcp-server && cd my-first-mcp-server && npm init -y
+```
+1. Create `server.js` from the guide (reads local files over stdio)
+2. Test it:
+   ```bash
+   echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
+   node check-server.js
+   ```
+3. The server lists/reads files in its folder — **zero network traffic**
+
+#### Guide 3: Skills That Act
+Combine skills with your MCP server:
+- A prompt-only skill you paste into chat
+- A scripted skill that renames files automatically
+- An MCP-powered skill that queries your server for file contents
+- A daily summary skill for author workflows
+
+### Browse the Static HTML Site
+
+Open in your browser:
+```bash
+# macOS
+open site/index.html
+
+# Windows
+start site/index.html
+
+# Linux
+xdg-open site/index.html
+```
+The site includes a **printable cheat sheet** at `site/cheat-sheet.html`.
+
+---
+
+## 🚀 Quick Start (5 Minutes)
+
+### Option A: Read the Guides Online
+Open the static HTML site in your browser:
+```bash
+# macOS
+open site/index.html
+
+# Windows
+start site/index.html
+
+# Linux
+xdg-open site/index.html
+```
+The site includes a **printable cheat sheet** at `site/cheat-sheet.html`.
+
+### Option B: Follow Along in Your Terminal
+
+**Prerequisites:** Text editor + terminal + [Node.js 18+](https://nodejs.org) (for code examples)
+
+#### Guide 1: Your First Agent Skill
+```bash
+mkdir my-first-skill && cd my-first-skill
+```
+1. Create `summarize-notes.md` with the skill template from the guide
+2. Create `sample-notes.txt` with your notes
+3. Run the skill:
+   ```bash
+   node run-skill.js      # Shows the filled-in skill
+   node check-skill.js    # Runs automated test
+   ```
+4. Copy the output into any AI chat — it summarizes your notes instantly
+
+#### Guide 2: Your First MCP Server
+```bash
+mkdir my-first-mcp-server && cd my-first-mcp-server && npm init -y
+```
+1. Create `server.js` from the guide (reads local files over stdio)
+2. Test it:
+   ```bash
+   echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
+   node check-server.js
+   ```
+3. The server lists/reads files in its folder — **zero network traffic**
+
+#### Guide 3: Skills That Act
+Combine skills with your MCP server:
+- A prompt-only skill you paste into chat
+- A scripted skill that renames files automatically
+- An MCP-powered skill that queries your server for file contents
+- A daily summary skill for author workflows
+
+---
+
+## 📁 Project Structure
+
+```
+ai-agent-skills-guide/
+├── idea.md                 # Quality gate decision (VERDICT: BUILD)
+├── README.md               # This file
+├── LICENSE                 # MIT License
+├── STATUS.md               # Build verification report
+├── package.json            # Test script (npm test)
+├── docs/
+│   ├── getting-started.md  # Guide 1: First agent skill (3000+ words)
+│   ├── mcp-servers.md      # Guide 2: First MCP server (3000+ words)
+│   └── agent-skills.md     # Guide 3: Skills that act (3000+ words)
+├── site/
+│   ├── index.html          # Home page with navigation
+│   ├── cheat-sheet.html    # Printable one-page reference
+│   └── style.css           # Clean, warm styling
+├── tests/
+│   └── guide-test.js       # 14 automated offline tests
+├── my-first-skill/         # Runnable example from Guide 1
+│   ├── summarize-notes.md  # Skill template
+│   ├── sample-notes.txt    # Example input
+│   ├── run-skill.js        # Fills template with your notes
+│   └── check-skill.js      # Verifies it works
+├── my-first-mcp-server/    # Runnable example from Guide 2
+│   ├── server.js           # MCP server (stdio JSON-RPC)
+│   ├── notes.md            # Sample file to read
+│   ├── book.json           # Sample JSON file
+│   ├── drafts/intro.txt    # Nested sample file
+│   └── check-server.js     # Verifies server works
+└── skills/                 # Additional example skills (Guide 3)
+    ├── summarize-skill/    # Prompt-only skill
+    ├── rename-files/       # Scripted skill (renames files)
+    ├── mcp-reader/         # MCP-powered skill
+    └── daily-summary/      # Author workflow skill
 ```
 
-Create `summarize-notes.md` and `sample-notes.txt` as shown in the guide, then run:
+---
 
-```bash
-node run-skill.js
-node test-skill.js
-```
-
-Try the commands from Guide 2:
-
-```bash
-mkdir my-first-mcp-server
-cd my-first-mcp-server
-npm init -y
-```
-
-Create `server.js` as shown in the guide, then test it:
-
-```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
-echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | node server.js
-node test-server.js
-```
-
-Read the guides in the `site/` folder:
-
-```bash
-# Open in your browser
-open site/index.html        # macOS
-start site/index.html       # Windows
-xdg-open site/index.html    # Linux
-```
-
-Or open `site/index.html` directly in any browser. The cheat sheet is at `site/cheat-sheet.html`.
-
-## Run the automated tests
-
-All tests run offline with Node.js, no network required:
+## 🧪 Run All Tests
 
 ```bash
 npm test
-```
-
-Or directly:
-
-```bash
+# or directly
 node --test
 ```
 
-## Requirements
+**14 tests verify:**
+- ✅ README has Usage section with copy-paste commands
+- ✅ LICENSE has exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC`
+- ✅ 3 guides, each 3000+ words with working local links
+- ✅ No stubs, TODOs, or placeholder content
+- ✅ Static HTML site with working local links
+- ✅ Example skill and MCP server tests pass offline
+- ✅ No `.github/workflows`, no secrets, no personal data
 
-- A text editor (Notepad, TextEdit, VS Code, Vim, Nano)
-- A terminal
-- Node.js 18+ (optional for reading the guides, required to run the code examples and tests). Install from https://nodejs.org
+---
 
-## Credit
+## 🔑 Key Principles
 
-Published by **Asdale Dynamics, LLC** — beginner-friendly AI education, books, and guides.  
-Dylan Asdale, founder. *The Massive AI Manual*. dylanasdale.github.io.
+| Principle | What It Means |
+|-----------|---------------|
+| **Local-first** | Your skills, notes, and drafts never leave your computer |
+| **No API keys** | Nothing sends data to cloud services unless you choose to |
+| **Step-by-step** | Every command explained; no "magic" leaps |
+| **Tested offline** | All examples run without network access |
+| **Beginner-friendly** | Plain English, no jargon without explanation |
+| **Printable reference** | Cheat sheet fits on one page |
 
-This guide is for education only and is never medical advice.
+---
 
-## License
+## 📖 Learning Path
 
-MIT License. Copyright (c) 2026 Asdale Dynamics, LLC. See `LICENSE`.
+```
+docs/getting-started.md
+    │
+    ├── Learn what a "skill" is (prompt template + runner)
+    ├── Build summarize-notes skill
+    ├── Add runner script + automated test
+    └── Use it in any AI chat
+         │
+         ▼
+docs/mcp-servers.md
+    │
+    ├── Learn MCP (Model Context Protocol) basics
+    ├── Build local server over stdio
+    ├── Tools: list_files, read_file
+    ├── Safety: path traversal protection
+    └── Connect to MCP clients (Claude Desktop, Cursor, etc.)
+         │
+         ▼
+docs/agent-skills.md
+    │
+    ├── Prompt-only skill (paste into chat)
+    ├── Scripted skill (rename-files.js)
+    ├── MCP-powered skill (queries your server)
+    ├── Daily summary skill (author workflow)
+    └── Combine skills into workflows
+```
+
+---
+
+## 🛠️ Example Skills Included
+
+The `skills/` folder contains ready-to-run examples from Guide 3:
+
+| Skill | Type | Description |
+|-------|------|-------------|
+| `summarize-skill/` | Prompt-only | Paste into chat to summarize notes |
+| `rename-files/` | Scripted | Renames files with a prefix (e.g., `book-`) |
+| `mcp-reader/` | MCP-powered | Reads files via your local MCP server |
+| `daily-summary/` | Workflow | Generates daily author dashboard |
+
+Each skill has its own `run-*.js` and `check-*.js` for testing.
+
+---
+
+## ⚠️ Safety & Privacy
+
+- **No network calls** in any example — all local stdio
+- **Path traversal blocked** — MCP server rejects `../` paths
+- **No delete/write tools** in examples — read-only by default
+- **No API keys, secrets, or personal data** in any file
+- **Healthcare disclaimer:** Educational only; never medical advice
+
+---
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE)
+
+**Copyright (c) 2026 Asdale Dynamics, LLC**
+
+---
+
+## 🙏 Credit
+
+**Published by Asdale Dynamics, LLC** — beginner-friendly AI education, books, and guides.  
+Founded by **Dylan Asdale** (registered nurse → AI author).  
+*The Massive AI Manual* • dylanasdale.github.io
+
+This guide explains AI "like a friend would": plain English, step by step, never condescending.
+
+---
+
+*Questions? Open the guides in `docs/` or browse `site/index.html`. Every command is copy-pasteable and tested offline.*

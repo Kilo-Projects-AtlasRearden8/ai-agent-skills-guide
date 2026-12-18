@@ -3,63 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Agent Skills &amp; MCP Servers &mdash; Beginner Manual</title>
+<title>AI Agent Skills &amp; MCP Servers — Beginner Manual</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>AI Agent Skills &amp; MCP Servers</h1>
-  <p>A beginner manual for building your first agent skills and MCP servers &mdash; step by step, local-first, no API keys.</p>
-  <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong>. Plain-English AI education from Dylan Asdale, author of <em>The Massive AI Manual</em>.</p>
+  <div class="container">
+    <h1>AI Agent Skills &amp; MCP Servers</h1>
+    <p class="subtitle">A beginner manual for building your first agent skills and MCP servers — step by step, local-first, no API keys.</p>
+    <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong>. Plain-English AI education from Dylan Asdale, author of <em>The Massive AI Manual</em> and dylanasdale.github.io.</p>
+  </div>
 </header>
 
-<nav>
-  <ul>
-    <li><a href="../docs/getting-started.md">1. Your First Agent Skill &mdash; Step by Step</a></li>
-    <li><a href="../docs/mcp-servers.md">2. Build Your First MCP Server, Local-First</a></li>
-    <li><a href="../docs/agent-skills.md">3. Agent Skills: From Prompt to Tool</a></li>
-    <li><a href="cheat-sheet.html">Printable Cheat Sheet</a></li>
-  </ul>
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="cheat-sheet.html">Cheat Sheet</a></li>
+      <li><a href="../docs/getting-started.md">Guide 1: First Skill</a></li>
+      <li><a href="../docs/mcp-servers.md">Guide 2: MCP Server</a></li>
+      <li><a href="../docs/agent-skills.md">Guide 3: Agent Skills</a></li>
+    </ul>
+  </div>
 </nav>
 
-<main>
-  <h2>Get started in three guides</h2>
-
-  <section>
-    <h3>Guide 1 &mdash; Your first agent skill</h3>
-    <p>Learn what an agent skill is, write a reusable prompt template, run it with a tiny script, and test it. No code experience required.</p>
-    <p><a href="../docs/getting-started.md" class="button">Open Guide 1</a></p>
+<main class="container">
+  <section class="hero">
+    <h2>Learn to Build AI That Acts</h2>
+    <p>You use AI chat tools daily. You copy prompts between chats. You wish the tools could <em>act</em> — read your files, organize your drafts, automate repetitive tasks.</p>
+    <p>This manual teaches you to build <strong>agent skills</strong> and <strong>MCP servers</strong> that run on your computer, keep your data private, and require no API keys.</p>
+    <div class="hero-links">
+      <a href="../docs/getting-started.md" class="button primary">Start Guide 1: Your First Skill</a>
+      <a href="cheat-sheet.html" class="button secondary">View Cheat Sheet</a>
+    </div>
   </section>
 
-  <section>
-    <h3>Guide 2 &mdash; Your first MCP server</h3>
-    <p>Build a local MCP server that lists and reads files. Everything runs on your machine over stdio &mdash; no cloud, no keys.</p>
-    <p><a href="../docs/mcp-servers.md" class="button">Open Guide 2</a></p>
+  <section class="guides">
+    <h2>Three Guides, Step by Step</h2>
+
+    <article class="guide-card">
+      <div class="guide-number">1</div>
+      <div class="guide-content">
+        <h3><a href="../docs/getting-started.md">Your First Agent Skill</a></h3>
+        <p>Learn what an agent skill is, write a reusable prompt template, run it with a tiny script, and test it automatically. No coding experience required.</p>
+        <ul class="guide-highlights">
+          <li>Create a skill template with insertion points</li>
+          <li>Build a runner script that fills in your data</li>
+          <li>Add an automated test that runs offline</li>
+          <li>Use the skill in any AI chat</li>
+        </ul>
+        <p class="guide-meta">~30 minutes • 3,000+ words • <a href="../docs/getting-started.md">Read Guide 1</a></p>
+      </div>
+    </article>
+
+    <article class="guide-card">
+      <div class="guide-number">2</div>
+      <div class="guide-content">
+        <h3><a href="../docs/mcp-servers.md">Build Your First MCP Server</a></h3>
+        <p>Build a local Model Context Protocol server that lists and reads your files over stdio. Everything runs on your machine — no cloud, no keys.</p>
+        <ul class="guide-highlights">
+          <li>MCP basics: JSON-RPC over stdio</li>
+          <li>Tools: <code>list_files</code> and <code>read_file</code></li>
+          <li>Safety: path traversal protection</li>
+          <li>Connect to MCP clients (Claude Desktop, Cursor, etc.)</li>
+        </ul>
+        <p class="guide-meta">~45 minutes • 3,000+ words • <a href="../docs/mcp-servers.md">Read Guide 2</a></p>
+      </div>
+    </article>
+
+    <article class="guide-card">
+      <div class="guide-number">3</div>
+      <div class="guide-content">
+        <h3><a href="../docs/agent-skills.md">Agent Skills: From Prompt to Tool</a></h3>
+        <p>Turn prompts into skills that run themselves — including one that talks to your MCP server.</p>
+        <ul class="guide-highlights">
+          <li>Prompt-only skill (paste into chat)</li>
+          <li>Scripted skill: rename files automatically</li>
+          <li>MCP-powered skill: query your local server</li>
+          <li>Daily summary skill: author workflow automation</li>
+        </ul>
+        <p class="guide-meta">~45 minutes • 3,000+ words • <a href="../docs/agent-skills.md">Read Guide 3</a></p>
+      </div>
+    </article>
   </section>
 
-  <section>
-    <h3>Guide 3 &mdash; Skills that act</h3>
-    <p>Turn prompts into skills that run themselves, including one that talks to your MCP server.</p>
-    <p><a href="../docs/agent-skills.md" class="button">Open Guide 3</a></p>
+  <section class="quick-start">
+    <h2>Quick Start in Your Terminal</h2>
+    <div class="code-block">
+      <pre><code># Prerequisites: Node.js 18+ from nodejs.org
+
+# Guide 1: Your first skill
+mkdir my-first-skill && cd my-first-skill
+# Create summarize-notes.md and sample-notes.txt from Guide 1
+node run-skill.js
+node check-skill.js
+
+# Guide 2: Your first MCP server
+mkdir my-first-mcp-server && cd my-first-mcp-server
+npm init -y
+# Create server.js from Guide 2
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
+node check-server.js</code></pre>
+    </div>
+    <p><a href="../docs/getting-started.md" class="button">Follow the Full Guides</a></p>
   </section>
 
-  <section>
-    <h3>Printable cheat sheet</h3>
-    <p>A one-page reference for commands, skill structure, and MCP message format. Print it and keep it by your desk.</p>
-    <p><a href="cheat-sheet.html" class="button">Open Cheat Sheet</a></p>
+  <section class="example-skills">
+    <h2>Example Skills Included</h2>
+    <p>The <code>skills/</code> folder contains ready-to-run examples from Guide 3:</p>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h4>summarize-skill</h4>
+        <span class="skill-type">Prompt-only</span>
+        <p>Paste into any AI chat to summarize notes instantly.</p>
+      </article>
+      <article class="skill-card">
+        <h4>rename-files</h4>
+        <span class="skill-type">Scripted</span>
+        <p>Renames files with a prefix (e.g., <code>book-</code>).</p>
+      </article>
+      <article class="skill-card">
+        <h4>mcp-reader</h4>
+        <span class="skill-type">MCP-powered</span>
+        <p>Reads files via your local MCP server.</p>
+      </article>
+      <article class="skill-card">
+        <h4>daily-summary</h4>
+        <span class="skill-type">Workflow</span>
+        <p>Generates a daily author dashboard with word counts.</p>
+      </article>
+      <article class="skill-card">
+        <h4>book-launch</h4>
+        <span class="skill-type">Prompt-only</span>
+        <p>Turns a messy to-do list into a weekly launch plan.</p>
+      </article>
+    </div>
   </section>
 
-  <section>
-    <h3>How to use this manual</h3>
-    <p>Each guide is a plain Markdown file you can read in any editor. The code examples run with Node.js, which you can install from <a href="https://nodejs.org">nodejs.org</a>. No API keys, no paid accounts, and nothing sends your data anywhere.</p>
-    <p class="credit">Copyright (c) 2026 Asdale Dynamics, LLC</p>
+  <section class="key-principles">
+    <h2>Key Principles</h2>
+    <div class="principles-grid">
+      <div class="principle">
+        <h4>🏠 Local-First</h4>
+        <p>Your skills, notes, and drafts never leave your computer. No cloud required.</p>
+      </div>
+      <div class="principle">
+        <h4>🔐 No API Keys</h4>
+        <p>Nothing sends data to external services unless you choose to connect.</p>
+      </div>
+      <div class="principle">
+        <h4>📝 Step-by-Step</h4>
+        <p>Every command explained. No "magic" leaps. Written for absolute beginners.</p>
+      </div>
+      <div class="principle">
+        <h4>🧪 Tested Offline</h4>
+        <p>All examples run without network access. 14 automated tests verify everything.</p>
+      </div>
+      <div class="principle">
+        <h4>🖨️ Printable Reference</h4>
+        <p>One-page cheat sheet fits on your desk. Print <code>site/cheat-sheet.html</code>.</p>
+      </div>
+      <div class="principle">
+        <h4>🛡️ Safe by Default</h4>
+        <p>Path traversal blocked. Read-only tools. No delete/write in examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="credit">
+    <p><strong>Published by Asdale Dynamics, LLC</strong> — beginner-friendly AI education, books, and guides.</p>
+    <p>Dylan Asdale, founder • <em>The Massive AI Manual</em> • dylanasdale.github.io</p>
+    <p>This guide explains AI "like a friend would": plain English, step by step, never condescending.</p>
+    <p class="copyright">Copyright (c) 2026 Asdale Dynamics, LLC. MIT License.</p>
   </section>
 </main>
 
 <footer>
-  <p>Published by <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly AI education, books, and guides.</p>
-  <p>Dylan Asdale &bull; <em>The Massive AI Manual</em> &bull; dylanasdale.github.io</p>
+  <div class="container">
+    <p>AI Agent Skills &amp; MCP Servers — Beginner Manual • <a href="../LICENSE">MIT License</a> • <a href="../README.md">Full README</a></p>
+  </div>
 </footer>
 
 </body>

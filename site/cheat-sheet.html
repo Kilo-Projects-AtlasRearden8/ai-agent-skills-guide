@@ -3,109 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cheat Sheet &mdash; AI Agent Skills &amp; MCP Servers</title>
+<title>Cheat Sheet — AI Agent Skills &amp; MCP Servers</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>Cheat Sheet</h1>
-  <p>AI Agent Skills &amp; MCP Servers &mdash; beginner manual</p>
-  <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong>. Print this page and keep it by your desk.</p>
+  <div class="container">
+    <h1>Cheat Sheet</h1>
+    <p>AI Agent Skills &amp; MCP Servers — Beginner Manual</p>
+    <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong>. Print this page (Ctrl+P) and keep it by your desk.</p>
+  </div>
 </header>
 
-<nav>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="../docs/getting-started.md">Guide 1</a></li>
-    <li><a href="../docs/mcp-servers.md">Guide 2</a></li>
-    <li><a href="../docs/agent-skills.md">Guide 3</a></li>
-  </ul>
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cheat-sheet.html" class="active">Cheat Sheet</a></li>
+      <li><a href="../docs/getting-started.md">Guide 1</a></li>
+      <li><a href="../docs/mcp-servers.md">Guide 2</a></li>
+      <li><a href="../docs/agent-skills.md">Guide 3</a></li>
+    </ul>
+  </div>
 </nav>
 
-<main>
+<main class="container cheat-sheet">
 
-<section>
-  <h2>Create your first skill</h2>
-  <pre><code>mkdir my-first-skill
-cd my-first-skill</code></pre>
-  <p>Create <code>summarize-notes.md</code> with:</p>
-  <pre><code># Skill: Summarize Notes
+  <section>
+    <h2>📋 Skill Structure (Every Skill Has These)</h2>
+    <pre><code># Skill: &lt;Name&gt;
 
 ## Purpose
-Turn rough notes into a clean summary.
+&lt;One sentence: what it does&gt;
+
+## When to Use
+&lt;When you'd reach for this skill&gt;
 
 ## Input
+&lt;What you paste in&gt;
+
 ---
-{{RAW_NOTES}}
+{{YOUR_INPUT}}
 ---
 
 ## Instructions
-1. Read the notes between the --- markers.
-2. Write: one-sentence overview, 3-5 bullets, next steps.
-3. Plain, friendly language. Output only the summary.</code></pre>
-  <p>Create <code>sample-notes.txt</code>, replace <code>{{RAW_NOTES}}</code> with your notes, paste the whole file into your AI chat.</p>
-</section>
+1. &lt;Step one&gt;
+2. &lt;Step two&gt;
+3. Output only the result.</code></pre>
+  </section>
 
-<section>
-  <h2>Run a skill with a script</h2>
-  <pre><code>const fs = require("fs");
-const skill = fs.readFileSync("summarize-notes.md", "utf8");
-const notes = fs.readFileSync("sample-notes.txt", "utf8");
-console.log(skill.replace("{{RAW_NOTES}}", notes));</code></pre>
-  <p>Run: <code>node run-skill.js</code></p>
-  <p>Test: <code>node test-skill.js</code></p>
-</section>
+  <section>
+    <h2>🚀 Create Your First Skill (Guide 1)</h2>
+    <pre><code>mkdir my-first-skill && cd my-first-skill
+# Create summarize-notes.md (template)
+# Create sample-notes.txt (your data)
+node run-skill.js      # Shows filled skill
+node check-skill.js    # Runs test</code></pre>
+  </section>
 
-<section>
-  <h2>MCP server basics</h2>
-  <pre><code>mkdir my-first-mcp-server
-cd my-first-mcp-server
-npm init -y</code></pre>
-  <p>MCP messages are JSON-RPC lines:</p>
-  <pre><code>{"jsonrpc":"2.0","id":1,"method":"tools/list"}
-{"jsonrpc":"2.0","id":1,"result":{"tools":[...]}}</code></pre>
-  <p>Test the server:</p>
-  <pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
-echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | node server.js</code></pre>
-</section>
+  <section>
+    <h2>🔧 Runner Script Template</h2>
+    <pre><code>const fs = require("fs");
+const skill = fs.readFileSync("skill.md", "utf8");
+const data = fs.readFileSync("input.txt", "utf8");
+console.log(skill.replace("{{YOUR_INPUT}", data));</code></pre>
+  </section>
 
-<section>
-  <h2>Skill file checklist</h2>
-  <ul>
-    <li>Name and purpose</li>
-    <li>Declares what input it needs</li>
-    <li>Instructions for what to do</li>
-    <li>Tested with sample data</li>
-    <li>No API keys or personal data inside</li>
-  </ul>
-</section>
+  <section>
+    <h2>🧪 Test Script Template</h2>
+    <pre><code>const fs = require("fs");
+const assert = require("assert");
+const skill = fs.readFileSync("skill.md", "utf8");
+const data = fs.readFileSync("input.txt", "utf8");
+const filled = skill.replace("{{YOUR_INPUT}", data);
 
-<section>
-  <h2>Safety rules</h2>
-  <ul>
-    <li>Keep servers inside one small folder (MCP_ROOT)</li>
-    <li>Never let a skill reach outside its folder</li>
-    <li>No delete, email, or payment tools until you are experienced</li>
-    <li>Never commit API keys or secrets</li>
-  </ul>
-</section>
+assert.ok(filled.includes("# Skill:"), "missing title");
+assert.ok(filled.includes("your data"), "missing input");
+assert.ok(!filled.includes("{{YOUR_INPUT}"), "not replaced");
+console.log("All tests passed.");</code></pre>
+  </section>
 
-<section>
-  <h2>Links</h2>
-  <ul>
-    <li><a href="../docs/getting-started.md">Guide 1: Your First Agent Skill</a></li>
-    <li><a href="../docs/mcp-servers.md">Guide 2: Build Your First MCP Server</a></li>
-    <li><a href="../docs/agent-skills.md">Guide 3: Agent Skills: From Prompt to Tool</a></li>
-    <li><a href="index.html">Back to the manual</a></li>
-  </ul>
-  <p class="credit">Copyright (c) 2026 Asdale Dynamics, LLC</p>
-</section>
+  <section>
+    <h2>🌐 MCP Server Basics (Guide 2)</h2>
+    <pre><code>mkdir my-first-mcp-server && cd my-first-mcp-server
+npm init -y
+# Create server.js from guide
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | node server.js
+echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | node server.js
+node check-server.js</code></pre>
+  </section>
+
+  <section>
+    <h2>📨 MCP Message Format (JSON-RPC 2.0)</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>jsonrpc</code></td><td>Always <code>"2.0"</code></td></tr>
+        <tr><td><code>id</code></td><td>Number to match request/response</td></tr>
+        <tr><td><code>method</code></td><td>What to do (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>)</td></tr>
+        <tr><td><code>params</code></td><td>Arguments for the method</td></tr>
+        <tr><td><code>result</code></td><td>Success response</td></tr>
+        <tr><td><code>error</code></td><td>Error response (<code>code</code>, <code>message</code>)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🛠️ Built-in Tools in Example Server</h2>
+    <table>
+      <thead><tr><th>Tool</th><th>Description</th><th>Params</th></tr></thead>
+      <tbody>
+        <tr><td><code>list_files</code></td><td>List files in server folder</td><td>None</td></tr>
+        <tr><td><code>read_file</code></td><td>Read a file's contents</td><td><code>{"filename": "name.txt"}</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>💻 Example MCP Requests</h2>
+    <pre><code># Initialize
+{"jsonrpc":"2.0","id":1,"method":"initialize"}
+
+# List tools
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+
+# List files
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_files","arguments":{}}}
+
+# Read a file
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"read_file","arguments":{"filename":"notes.md"}}}</code></pre>
+  </section>
+
+  <section>
+    <h2>🔒 Safety Rules</h2>
+    <ul>
+      <li>Keep servers in one small folder (<code>MCP_ROOT</code>)</li>
+      <li>Never allow paths outside the server folder</li>
+      <li>No delete, email, or payment tools until experienced</li>
+      <li>Never commit API keys or secrets</li>
+      <li>Read-only tools by default</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🔗 Quick Links</h2>
+    <ul>
+      <li><a href="../docs/getting-started.md">Guide 1: Your First Agent Skill</a></li>
+      <li><a href="../docs/mcp-servers.md">Guide 2: Build Your First MCP Server</a></li>
+      <li><a href="../docs/agent-skills.md">Guide 3: Agent Skills: From Prompt to Tool</a></li>
+      <li><a href="index.html">Back to Manual Home</a></li>
+      <li><a href="https://modelcontextprotocol.io">MCP Specification</a></li>
+    </ul>
+  </section>
+
+  <section class="credit">
+    <p>Published by <strong>Asdale Dynamics, LLC</strong> — beginner-friendly AI education.</p>
+    <p>Copyright (c) 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </section>
 
 </main>
 
 <footer>
-  <p>Published by <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly AI education.</p>
+  <div class="container">
+    <p>AI Agent Skills &amp; MCP Servers — Cheat Sheet • <a href="../LICENSE">MIT License</a></p>
+  </div>
 </footer>
 
 </body>
